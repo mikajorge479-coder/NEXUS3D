@@ -18,7 +18,7 @@ class CerebroAprendizaje(context: Context) {
         while (keys.hasNext()) { val k = keys.next(); palabras.add(Pair(k, memoria.getInt(k))) }
         palabras.sortByDescending { it.second }
         val top = palabras.take(5).joinToString(", ") { it.first }
-        return "Contexto del usuario: Habla de $top. Responde acorde."
+        return "Contexto del usuario: Habla de $top."
     }
     fun obtenerNivel(): Int = prefs.getInt("nivel", 1)
 }
