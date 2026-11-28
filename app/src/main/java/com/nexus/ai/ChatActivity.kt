@@ -22,9 +22,9 @@ class ChatActivity : AppCompatActivity() {
         btn.setOnClickListener {
             val msg = input.text.toString()
             if (msg.isNotEmpty()) {
-                cerebro.aprenderDeInteraccion(msg); input.text.clear(); txtRespuesta.text = "Pensando..."
+                cerebro.aprenderDeInteraccion(msg); input.text.clear(); txtRespuesta.text = "Nexus pensando..."
                 val JSON = "application/json; charset=utf-8".toMediaType()
-                val apiKey = "TU_API_KEY_AQUI"
+                val apiKey = "TU_API_KEY_AQUI" 
                 val body = JSONObject().apply {
                     put("model", "gpt-4o-mini")
                     put("messages", JSONArray().apply {
@@ -39,7 +39,7 @@ class ChatActivity : AppCompatActivity() {
                         val resp = response.body?.string()
                         runOnUiThread {
                             try { txtRespuesta.text = JSONObject(resp ?: "").getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content") } 
-                            catch (e: Exception) { txtRespuesta.text = "Error" }
+                            catch (e: Exception) { txtRespuesta.text = "Error en respuesta" }
                         }
                     }
                 })
