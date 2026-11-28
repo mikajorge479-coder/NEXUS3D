@@ -1,0 +1,72 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.nexus.ai"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="33"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+11-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:3:5-78
+11-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:3:22-75
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:4:5-67
+12-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:4:22-64
+13
+14    <queries>
+14-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:5-99
+15        <intent>
+15-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:14-89
+16            <action android:name="android.intent.action.TTS_SERVICE" />
+16-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:22-80
+16-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:30-78
+17        </intent>
+18    </queries>
+19
+20    <application
+20-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:6:5-19:19
+21        android:allowBackup="true"
+21-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:7:9-35
+22        android:debuggable="true"
+23        android:extractNativeLibs="false"
+24        android:icon="@mipmap/ic_launcher"
+24-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:8:9-43
+25        android:label="NEXUS 3D"
+25-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:9:9-33
+26        android:theme="@style/Theme.AppCompat.NoActionBar" >
+26-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:10:9-59
+27        <activity
+27-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:11:9-16:20
+28            android:name="com.nexus.ai.MainActivity"
+28-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:11:19-47
+29            android:exported="true" >
+29-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:11:48-71
+30            <intent-filter>
+30-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:12:13-15:29
+31                <action android:name="android.intent.action.MAIN" />
+31-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:13:17-69
+31-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:13:25-66
+32
+33                <category android:name="android.intent.category.LAUNCHER" />
+33-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:14:17-77
+33-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:14:27-74
+34            </intent-filter>
+35        </activity>
+36        <activity
+36-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:17:9-75
+37            android:name="com.nexus.ai.ChatActivity"
+37-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:17:19-47
+38            android:exported="false" />
+38-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:17:48-72
+39
+40        <service
+40-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:18:9-76
+41            android:name="com.nexus.ai.OverlayService"
+41-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:18:18-48
+42            android:exported="false" />
+42-->/data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:18:49-73
+43    </application>
+44
+45</manifest>

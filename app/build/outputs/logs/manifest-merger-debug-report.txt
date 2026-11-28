@@ -1,0 +1,79 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:2:1-20:12
+INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:2:1-20:12
+INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:2:1-20:12
+INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:2:1-20:12
+	package
+		INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.SYSTEM_ALERT_WINDOW
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:3:5-78
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:3:22-75
+uses-permission#android.permission.INTERNET
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:4:22-64
+queries
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:5-99
+intent#action:name:android.intent.action.TTS_SERVICE
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:14-89
+action#android.intent.action.TTS_SERVICE
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:22-80
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:5:30-78
+application
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:6:5-19:19
+INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:6:5-19:19
+	android:extractNativeLibs
+		INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml
+	android:label
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:9:9-33
+	android:icon
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:8:9-43
+	android:allowBackup
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:7:9-35
+	android:theme
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:10:9-59
+activity#com.nexus.ai.MainActivity
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:11:9-16:20
+	android:exported
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:11:48-71
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:11:19-47
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:12:13-15:29
+action#android.intent.action.MAIN
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:13:17-69
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:13:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:14:17-77
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:14:27-74
+activity#com.nexus.ai.ChatActivity
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:17:9-75
+	android:exported
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:17:48-72
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:17:19-47
+service#com.nexus.ai.OverlayService
+ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:18:9-76
+	android:exported
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:18:49-73
+	android:name
+		ADDED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml:18:18-48
+uses-sdk
+INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml
+INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /data/data/com.termux/files/home/NEXUS3D/app/src/main/AndroidManifest.xml

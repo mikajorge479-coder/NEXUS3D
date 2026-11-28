@@ -1,0 +1,10 @@
+R_DEF: Internal format may change without notice
+local
+id btnActivar
+id btnEnviar
+id imgEsfera
+id inputMensaje
+id txtRespuesta
+layout activity_chat
+layout activity_main
+layout esfera_flotante

@@ -1,94 +1,73 @@
 package com.nexus.ai
 
-import android.view.View
 import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.RadialGradient
-import android.graphics.Shader
-import android.graphics.Color
-import android.os.SystemClock
-import kotlin.math.sin
-import kotlin.math.cos
+import android.graphics.*
+import android.view.View
 
 class NexusOrb(context: Context) : View(context) {
 
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val cuerpo = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val anillo = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val ojo = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val boca = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var humor = "feliz"
+    private var ultimo = 0L
+
+    init {
+        anillo.style = Paint.Style.STROKE
+        anillo.strokeWidth = 5f
+        ojo.color = Color.WHITE
+        boca.style = Paint.Style.STROKE
+        boca.strokeWidth = 5f
+        boca.strokeCap = Paint.Cap.ROUND
+        boca.color = Color.WHITE
+    }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-
-        val t = SystemClock.uptimeMillis() / 1000.0
+        val t = System.currentTimeMillis()
+        if (t - ultimo > 3000) {
+            humor = Mascota.humor(context)
+            ultimo = t
+        }
         val cx = width / 2f
         val cy = height / 2f
-        val r = width.coerceAtMost(height) * 0.35f
+        val respira = 1f + 0.05f * Math.sin(t / 400.0).toFloat()
+        val r = width * 0.30f * respira
 
-        canvas.drawColor(Color.TRANSPARENT)
+        var c1 = 0xFF7DF9FF.toInt()
+        var c2 = 0xFF0A3CCB.toInt()
+        if (humor == "hambre") { c1 = 0xFFFFC27A.toInt(); c2 = 0xFFB34700.toInt() }
+        if (humor == "sueno") { c1 = 0xFFC6A6FF.toInt(); c2 = 0xFF4B2A99.toInt() }
+        if (humor == "triste") { c1 = 0xFFA9B8C9.toInt(); c2 = 0xFF3A4A5E.toInt() }
 
-        // Halo exterior
-        paint.shader = RadialGradient(
-            cx, cy, r * 1.8f,
-            intArrayOf(
-                Color.argb(100, 0, 220, 255),
-                Color.argb(30, 0, 100, 255),
-                Color.TRANSPARENT
-            ),
-            null,
-            Shader.TileMode.CLAMP
-        )
+        cuerpo.shader = RadialGradient(cx - r / 3, cy - r / 3, r * 1.4f, c1, c2, Shader.TileMode.CLAMP)
+        canvas.drawCircle(cx, cy, r, cuerpo)
 
-        canvas.drawCircle(cx, cy, r * 1.8f, paint)
+        anillo.color = Color.argb(150, 255, 255, 255)
+        canvas.drawCircle(cx, cy, r + 6f, anillo)
 
-        // Esfera luminosa
-        paint.shader = RadialGradient(
-            cx - r * 0.3f,
-            cy - r * 0.35f,
-            r * 1.5f,
-            intArrayOf(
-                Color.WHITE,
-                Color.rgb(40, 220, 255),
-                Color.rgb(15, 55, 180),
-                Color.rgb(5, 10, 40)
-            ),
-            floatArrayOf(0f, 0.25f, 0.7f, 1f),
-            Shader.TileMode.CLAMP
-        )
+        // Parpadeo
+        val parpadeo = Math.sin(t / 900.0) > 0.95
+        val ojoR = r * 0.12f
+        val ojoY = cy - r * 0.15f
+        if (parpadeo) {
+            boca.strokeWidth = 4f
+            canvas.drawLine(cx - r * 0.3f, ojoY, cx - r * 0.1f, ojoY, boca)
+            canvas.drawLine(cx + r * 0.1f, ojoY, cx + r * 0.3f, ojoY, boca)
+        } else {
+            canvas.drawCircle(cx - r * 0.2f, ojoY, ojoR, ojo)
+            canvas.drawCircle(cx + r * 0.2f, ojoY, ojoR, ojo)
+        }
 
-        canvas.drawCircle(cx, cy, r, paint)
-        paint.shader = null
-
-        // Anillos holográficos
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 3f
-        paint.color = Color.CYAN
-
-        canvas.save()
-        canvas.rotate((t * 45).toFloat(), cx, cy)
-        canvas.drawOval(
-            cx-r*1.35f, cy-r*0.4f,
-            cx+r*1.35f, cy+r*0.4f, paint
-        )
-        canvas.restore()
-
-        canvas.save()
-        canvas.rotate((-t * 35).toFloat(), cx, cy)
-        canvas.drawOval(
-            cx-r*0.4f, cy-r*1.35f,
-            cx+r*0.4f, cy+r*1.35f, paint
-        )
-        canvas.restore()
-
-        paint.style = Paint.Style.FILL
-        paint.color = Color.WHITE
-
-        val pulse = 1f + 0.08f * sin(t * 2.5).toFloat()
-        canvas.drawCircle(
-            cx + r*0.15f,
-            cy - r*0.15f,
-            r * 0.12f * pulse,
-            paint
-        )
-
-        postInvalidateDelayed(33)
+        // Boca según humor
+        boca.strokeWidth = 5f
+        when (humor) {
+            "feliz" -> canvas.drawArc(RectF(cx - r * 0.3f, cy, cx + r * 0.3f, cy + r * 0.4f), 0f, 180f, false, boca)
+            "triste" -> canvas.drawArc(RectF(cx - r * 0.3f, cy + r * 0.1f, cx + r * 0.3f, cy + r * 0.5f), 180f, 180f, false, boca)
+            "hambre" -> canvas.drawCircle(cx, cy + r * 0.2f, r * 0.15f, boca)
+            "sueno" -> canvas.drawLine(cx - r * 0.2f, cy + r * 0.25f, cx + r * 0.2f, cy + r * 0.25f, boca)
+        }
+        invalidate()
     }
 }
