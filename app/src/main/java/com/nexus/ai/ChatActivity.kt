@@ -22,9 +22,9 @@ class ChatActivity : AppCompatActivity() {
         btn.setOnClickListener {
             val msg = input.text.toString()
             if (msg.isNotEmpty()) {
-                cerebro.aprenderDeInteraccion(msg); input.text.clear(); txtRespuesta.text = "Pensando..."
+                cerebro.aprenderDeInteraccion(msg); input.text.clear(); txtRespuesta.text = "Nexus pensando..."
                 val JSON = "application/json; charset=utf-8".toMediaType()
-                val apiKey = "TU_API_KEY_AQUI" // <-- CAMBIA ESTO POR TU API KEY
+                val apiKey = "TU_API_KEY_AQUI" // <-- PON TU API KEY REAL AQUÍ
                 val body = JSONObject().apply {
                     put("model", "gpt-4o-mini")
                     put("messages", JSONArray().apply {
@@ -34,12 +34,12 @@ class ChatActivity : AppCompatActivity() {
                 }
                 val req = Request.Builder().url("https://api.openai.com/v1/chat/completions").addHeader("Authorization", "Bearer $apiKey").post(body.toString().toRequestBody(JSON)).build()
                 client.newCall(req).enqueue(object : Callback {
-                    override fun onFailure(call: Call, e: IOException) { runOnUiThread { txtRespuesta.text = "Error de red" } }
+                    override fun onFailure(call: Call, e: IOException) { runOnUiThread { txtRespuesta.text = "Error de red: Revisa tu conexión." } }
                     override fun onResponse(call: Call, response: Response) {
                         val resp = response.body?.string()
                         runOnUiThread {
                             try { txtRespuesta.text = JSONObject(resp ?: "").getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content") } 
-                            catch (e: Exception) { txtRespuesta.text = "Error en respuesta" }
+                            catch (e: Exception) { txtRespuesta.text = "Error: API Key inválida o sin saldo." }
                         }
                     }
                 })
