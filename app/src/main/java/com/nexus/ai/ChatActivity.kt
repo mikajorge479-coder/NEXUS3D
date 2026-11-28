@@ -24,7 +24,7 @@ class ChatActivity : Activity() {
         root.setBackgroundColor(0xFF0A0F1C.toInt())
 
         val claveBox = EditText(this)
-        claveBox.hint = "API key (solo se guarda en este telefono)"
+        claveBox.hint = "API key de Gemini (solo en este telefono)"
         claveBox.setText(prefs.getString("key", ""))
         claveBox.setTextColor(0xFFFFFFFF.toInt())
         claveBox.setHintTextColor(0xFF888888.toInt())
@@ -69,20 +69,18 @@ class ChatActivity : Activity() {
 
     private fun preguntar(clave: String, pregunta: String): String {
         return try {
-            val conn = URL("https://api.anthropic.com/v1/messages").openConnection() as HttpURLConnection
+            val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
+            val conn = URL(url).openConnection() as HttpURLConnection
             conn.requestMethod = "POST"
             conn.connectTimeout = 15000
             conn.readTimeout = 60000
             conn.setRequestProperty("content-type", "application/json")
-            conn.setRequestProperty("x-api-key", clave)
-            conn.setRequestProperty("anthropic-version", "2023-06-01")
+            conn.setRequestProperty("x-goog-api-key", clave)
             conn.doOutput = true
 
-            val msg = JSONObject().put("role", "user").put("content", pregunta)
-            val body = JSONObject()
-                .put("model", "claude-sonnet-5-5")
-                .put("max_tokens", 1000)
-                .put("messages", JSONArray().put(msg))
+            val parte = JSONObject().put("text", pregunta)
+            val contenido = JSONObject().put("parts", JSONArray().put(parte))
+            val body = JSONObject().put("contents", JSONArray().put(contenido))
             conn.outputStream.use { it.write(body.toString().toByteArray()) }
 
             val code = conn.responseCode
@@ -90,11 +88,11 @@ class ChatActivity : Activity() {
             val texto = stream.bufferedReader().readText()
             if (code !in 200..299) return "Error $code: $texto"
 
-            val arr = JSONObject(texto).getJSONArray("content")
+            val partes = JSONObject(texto).getJSONArray("candidates")
+                .getJSONObject(0).getJSONObject("content").getJSONArray("parts")
             val sb = StringBuilder()
-            for (i in 0 until arr.length()) {
-                val b = arr.getJSONObject(i)
-                if (b.optString("type") == "text") sb.append(b.getString("text"))
+            for (i in 0 until partes.length()) {
+                sb.append(partes.getJSONObject(i).optString("text"))
             }
             sb.toString()
         } catch (e: Exception) {
