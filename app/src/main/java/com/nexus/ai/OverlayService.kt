@@ -65,22 +65,33 @@ class OverlayService : Service() {
         params.x = 40
         params.y = 250
 
+        var downX = 0f
+        var downY = 0f
+        var moved = false
         view.setOnTouchListener(object : View.OnTouchListener {
             private var lastX = 0f
             private var lastY = 0f
-
             override fun onTouch(v: View, event: MotionEvent): Boolean {
                 when (event.action) {
                     MotionEvent.ACTION_DOWN -> {
                         lastX = event.rawX - params.x
                         lastY = event.rawY - params.y
-                        return true
+                        downX = event.rawX
+                        downY = event.rawY
+                        moved = false
                     }
                     MotionEvent.ACTION_MOVE -> {
+                        if (Math.abs(event.rawX - downX) > 12 || Math.abs(event.rawY - downY) > 12) moved = true
                         params.x = (event.rawX - lastX).toInt()
                         params.y = (event.rawY - lastY).toInt()
                         windowManager.updateViewLayout(view, params)
-                        return true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        if (!moved) {
+                            val i = Intent(this@OverlayService, ChatActivity::class.java)
+                            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            startActivity(i)
+                        }
                     }
                 }
                 return true
