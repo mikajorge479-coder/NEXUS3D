@@ -1,4 +1,5 @@
 package com.nexus.ai
+import okhttp3.RequestBody.Companion.toRequestBody
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
