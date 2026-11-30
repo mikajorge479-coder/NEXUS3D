@@ -23,3 +23,7 @@ android {
 dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
 }
+
+dependencies {
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+}
