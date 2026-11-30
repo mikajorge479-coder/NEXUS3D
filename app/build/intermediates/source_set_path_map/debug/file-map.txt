@@ -2,6 +2,6 @@ com.nexus.ai.app-pngs-0 /data/data/com.termux/files/home/NEXUS3D/app/build/gener
 com.nexus.ai.app-resValues-1 /data/data/com.termux/files/home/NEXUS3D/app/build/generated/res/resValues/debug
 com.nexus.ai.app-packageDebugResources-2 /data/data/com.termux/files/home/NEXUS3D/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
 com.nexus.ai.app-packageDebugResources-3 /data/data/com.termux/files/home/NEXUS3D/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-com.nexus.ai.app-debug-4 /data/data/com.termux/files/home/NEXUS3D/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.nexus.ai.app-merged_res-4 /data/data/com.termux/files/home/NEXUS3D/app/build/intermediates/merged_res/debug
 com.nexus.ai.app-debug-5 /data/data/com.termux/files/home/NEXUS3D/app/src/debug/res
 com.nexus.ai.app-main-6 /data/data/com.termux/files/home/NEXUS3D/app/src/main/res
